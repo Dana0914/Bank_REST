@@ -1,0 +1,219 @@
+2026-01-14T20:54:05.612+05:00  INFO 20800 --- [main] c.example.bankcards.BankRestApplication  : Starting BankRestApplication using Java 21.0.3 with PID 20800 (C:\Users\Dana1\IdeaProjects\bank_rest\target\classes started by Dana1 in C:\Users\Dana1\IdeaProjects\bank_rest)
+2026-01-14T20:54:05.616+05:00 DEBUG 20800 --- [main] c.example.bankcards.BankRestApplication  : Running with Spring Boot v3.5.5, Spring v6.2.10
+2026-01-14T20:54:05.617+05:00  INFO 20800 --- [main] c.example.bankcards.BankRestApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-01-14T20:54:07.019+05:00  INFO 20800 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-14T20:54:07.070+05:00  INFO 20800 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 0 JPA repository interfaces.
+2026-01-14T20:54:07.917+05:00  INFO 20800 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-01-14T20:54:07.955+05:00  INFO 20800 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-14T20:54:07.956+05:00  INFO 20800 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2026-01-14T20:54:08.087+05:00  INFO 20800 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-14T20:54:08.087+05:00  INFO 20800 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2392 ms
+2026-01-14T20:54:08.341+05:00  INFO 20800 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-14T20:54:08.667+05:00  INFO 20800 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@310d57b1
+2026-01-14T20:54:08.669+05:00  INFO 20800 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-14T20:54:08.924+05:00  INFO 20800 --- [main] liquibase.database                       : Set default schema name to public
+2026-01-14T20:54:09.532+05:00  INFO 20800 --- [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-14T20:54:09.645+05:00  INFO 20800 --- [main] liquibase.ui                             : Database is up to date, no changesets to execute
+2026-01-14T20:54:09.648+05:00  INFO 20800 --- [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-14T20:54:09.665+05:00  INFO 20800 --- [main] liquibase.util                           : UPDATE SUMMARY
+2026-01-14T20:54:09.665+05:00  INFO 20800 --- [main] liquibase.util                           : Run:                          0
+2026-01-14T20:54:09.666+05:00  INFO 20800 --- [main] liquibase.util                           : Previously run:               3
+2026-01-14T20:54:09.666+05:00  INFO 20800 --- [main] liquibase.util                           : Filtered out:                 0
+2026-01-14T20:54:09.666+05:00  INFO 20800 --- [main] liquibase.util                           : -------------------------------
+2026-01-14T20:54:09.666+05:00  INFO 20800 --- [main] liquibase.util                           : Total change sets:            3
+2026-01-14T20:54:09.668+05:00  INFO 20800 --- [main] liquibase.util                           : Update summary generated
+2026-01-14T20:54:09.670+05:00  INFO 20800 --- [main] liquibase.command                        : Command execution complete
+2026-01-14T20:54:11.971+05:00  INFO 20800 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-14T20:54:12.741+05:00  INFO 20800 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-14T20:54:13.017+05:00  WARN 20800 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-14T20:54:13.902+05:00  WARN 20800 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: bdf9bb97-bf59-4393-a3e0-1d828f899372
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-14T20:54:13.919+05:00  INFO 20800 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-01-14T20:54:14.234+05:00  INFO 20800 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-01-14T20:54:14.250+05:00  INFO 20800 --- [main] c.example.bankcards.BankRestApplication  : Started BankRestApplication in 9.566 seconds (process running for 10.731)
+2026-01-14T20:56:55.152+05:00  INFO 20800 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-14T20:56:55.169+05:00  INFO 20800 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-14T20:56:55.179+05:00  INFO 20800 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-14T20:56:55.182+05:00  INFO 20800 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-14T20:56:55.187+05:00  INFO 20800 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-14T22:24:16.024+05:00  INFO 3512 --- [main] c.example.bankcards.BankRestApplication  : Starting BankRestApplication using Java 21.0.3 with PID 3512 (C:\Users\Dana1\IdeaProjects\bank_rest\target\classes started by Dana1 in C:\Users\Dana1\IdeaProjects\bank_rest)
+2026-01-14T22:24:16.026+05:00 DEBUG 3512 --- [main] c.example.bankcards.BankRestApplication  : Running with Spring Boot v3.5.5, Spring v6.2.10
+2026-01-14T22:24:16.028+05:00  INFO 3512 --- [main] c.example.bankcards.BankRestApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-01-14T22:24:17.315+05:00  INFO 3512 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-14T22:24:17.350+05:00  INFO 3512 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 18 ms. Found 0 JPA repository interfaces.
+2026-01-14T22:24:18.112+05:00  INFO 3512 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-01-14T22:24:18.136+05:00  INFO 3512 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-14T22:24:18.136+05:00  INFO 3512 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2026-01-14T22:24:18.258+05:00  INFO 3512 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-14T22:24:18.259+05:00  INFO 3512 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2155 ms
+2026-01-14T22:24:18.525+05:00  INFO 3512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-14T22:24:18.845+05:00  INFO 3512 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@63d677f5
+2026-01-14T22:24:18.848+05:00  INFO 3512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-14T22:24:19.095+05:00  INFO 3512 --- [main] liquibase.database                       : Set default schema name to public
+2026-01-14T22:24:19.570+05:00  INFO 3512 --- [main] liquibase.command                        : Logging exception.
+2026-01-14T22:24:19.571+05:00  INFO 3512 --- [main] liquibase.ui                             : ERROR: Exception Details
+2026-01-14T22:24:19.571+05:00  INFO 3512 --- [main] liquibase.ui                             : ERROR: Exception Primary Class:  ParsedNodeException
+2026-01-14T22:24:19.571+05:00  INFO 3512 --- [main] liquibase.ui                             : ERROR: Exception Primary Reason:  Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+2026-01-14T22:24:19.571+05:00  INFO 3512 --- [main] liquibase.ui                             : ERROR: Exception Primary Source:  PostgreSQL 18.1
+2026-01-14T22:24:19.572+05:00  INFO 3512 --- [main] liquibase.command                        : Command execution complete
+2026-01-14T22:24:21.104+05:00  WARN 3512 --- [main] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'liquibase' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'liquibase' defined in class path resource [org/springframework/boot/autoconfigure/liquibase/LiquibaseAutoConfiguration$LiquibaseConfiguration.class]: liquibase.exception.CommandExecutionException: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+2026-01-14T22:24:21.105+05:00  INFO 3512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-14T22:24:21.127+05:00  INFO 3512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-01-14T22:24:21.134+05:00  INFO 3512 --- [main] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-01-14T22:24:21.163+05:00  INFO 3512 --- [main] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-01-14T22:24:21.211+05:00 ERROR 3512 --- [main] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Failed to initialize dependency 'liquibase' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'liquibase' defined in class path resource [org/springframework/boot/autoconfigure/liquibase/LiquibaseAutoConfiguration$LiquibaseConfiguration.class]: liquibase.exception.CommandExecutionException: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:328) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:207) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:970) ~[spring-context-6.2.10.jar:6.2.10]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.10.jar:6.2.10]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.5.jar:3.5.5]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.5.jar:3.5.5]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.5.jar:3.5.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.5.jar:3.5.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.5.jar:3.5.5]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.5.jar:3.5.5]
+	at com.example.bankcards.BankRestApplication.main(BankRestApplication.java:9) ~[classes/:na]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'liquibase' defined in class path resource [org/springframework/boot/autoconfigure/liquibase/LiquibaseAutoConfiguration$LiquibaseConfiguration.class]: liquibase.exception.CommandExecutionException: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1826) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:607) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:315) ~[spring-beans-6.2.10.jar:6.2.10]
+	... 10 common frames omitted
+Caused by: liquibase.exception.LiquibaseException: liquibase.exception.CommandExecutionException: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.integration.spring.SpringLiquibase.afterPropertiesSet(SpringLiquibase.java:288) ~[liquibase-core-4.31.1.jar:na]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1873) ~[spring-beans-6.2.10.jar:6.2.10]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1822) ~[spring-beans-6.2.10.jar:6.2.10]
+	... 17 common frames omitted
+Caused by: liquibase.exception.CommandExecutionException: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.command.CommandScope.lambda$execute$6(CommandScope.java:300) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:210) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:186) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.command.CommandScope.execute(CommandScope.java:241) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Liquibase.lambda$update$0(Liquibase.java:216) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.lambda$child$0(Scope.java:201) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:210) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:200) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:179) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Liquibase.runInScope(Liquibase.java:1333) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Liquibase.update(Liquibase.java:205) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Liquibase.update(Liquibase.java:188) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.integration.spring.SpringLiquibase.performUpdate(SpringLiquibase.java:326) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.integration.spring.SpringLiquibase.lambda$afterPropertiesSet$0(SpringLiquibase.java:278) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.lambda$child$0(Scope.java:201) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:210) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:200) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:179) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.integration.spring.SpringLiquibase.afterPropertiesSet(SpringLiquibase.java:271) ~[liquibase-core-4.31.1.jar:na]
+	... 19 common frames omitted
+Caused by: liquibase.exception.ChangeLogParseException: Error parsing classpath:/db/migration/changelog/db.changelog-main.yaml : Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:98) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.command.core.helpers.DatabaseChangelogCommandStep.lambda$getDatabaseChangeLog$0(DatabaseChangelogCommandStep.java:125) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:210) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.Scope.child(Scope.java:186) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.command.core.helpers.DatabaseChangelogCommandStep.getDatabaseChangeLog(DatabaseChangelogCommandStep.java:124) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.command.core.helpers.DatabaseChangelogCommandStep.run(DatabaseChangelogCommandStep.java:83) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.command.CommandScope.lambda$execute$6(CommandScope.java:253) ~[liquibase-core-4.31.1.jar:na]
+	... 37 common frames omitted
+Caused by: liquibase.exception.SetupException: Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.changelog.DatabaseChangeLog.handleInclude(DatabaseChangeLog.java:655) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleChildNodeHelper(DatabaseChangeLog.java:477) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleChildNode(DatabaseChangeLog.java:462) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.load(DatabaseChangeLog.java:429) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:92) ~[liquibase-core-4.31.1.jar:na]
+	... 43 common frames omitted
+Caused by: liquibase.exception.LiquibaseException: Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.changelog.DatabaseChangeLog.include(DatabaseChangeLog.java:1110) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleInclude(DatabaseChangeLog.java:644) ~[liquibase-core-4.31.1.jar:na]
+	... 47 common frames omitted
+Caused by: liquibase.exception.ChangeLogParseException: Error parsing db/migration/schema/create-tables.yaml : Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:98) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.include(DatabaseChangeLog.java:1082) ~[liquibase-core-4.31.1.jar:na]
+	... 48 common frames omitted
+Caused by: liquibase.parser.core.ParsedNodeException: Error parsing db/migration/schema/create-tables.yaml: Unknown change type 'addCheckConstraint'. Check for spelling or capitalization errors and missing extensions such as liquibase-commercial.
+	at liquibase.changelog.ChangeSet.toChange(ChangeSet.java:633) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.ChangeSet.handleChildNode(ChangeSet.java:559) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.ChangeSet.handleChildNode(ChangeSet.java:555) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.ChangeSet.load(ChangeSet.java:482) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.createChangeSet(DatabaseChangeLog.java:1200) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleDbmsAttribute(DatabaseChangeLog.java:680) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleChildNodeHelper(DatabaseChangeLog.java:471) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.handleChildNode(DatabaseChangeLog.java:462) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.changelog.DatabaseChangeLog.load(DatabaseChangeLog.java:429) ~[liquibase-core-4.31.1.jar:na]
+	at liquibase.parser.core.yaml.YamlChangeLogParser.parse(YamlChangeLogParser.java:92) ~[liquibase-core-4.31.1.jar:na]
+	... 49 common frames omitted
+
+2026-01-14T22:26:30.260+05:00  INFO 7512 --- [main] c.example.bankcards.BankRestApplication  : Starting BankRestApplication using Java 21.0.3 with PID 7512 (C:\Users\Dana1\IdeaProjects\bank_rest\target\classes started by Dana1 in C:\Users\Dana1\IdeaProjects\bank_rest)
+2026-01-14T22:26:30.263+05:00 DEBUG 7512 --- [main] c.example.bankcards.BankRestApplication  : Running with Spring Boot v3.5.5, Spring v6.2.10
+2026-01-14T22:26:30.264+05:00  INFO 7512 --- [main] c.example.bankcards.BankRestApplication  : No active profile set, falling back to 1 default profile: "default"
+2026-01-14T22:26:31.524+05:00  INFO 7512 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-14T22:26:31.561+05:00  INFO 7512 --- [main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 19 ms. Found 0 JPA repository interfaces.
+2026-01-14T22:26:32.302+05:00  INFO 7512 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-01-14T22:26:32.326+05:00  INFO 7512 --- [main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-14T22:26:32.326+05:00  INFO 7512 --- [main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.44]
+2026-01-14T22:26:32.480+05:00  INFO 7512 --- [main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-14T22:26:32.481+05:00  INFO 7512 --- [main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2145 ms
+2026-01-14T22:26:32.754+05:00  INFO 7512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-14T22:26:33.085+05:00  INFO 7512 --- [main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@63d677f5
+2026-01-14T22:26:33.088+05:00  INFO 7512 --- [main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-14T22:26:33.339+05:00  INFO 7512 --- [main] liquibase.database                       : Set default schema name to public
+2026-01-14T22:26:33.892+05:00  INFO 7512 --- [main] liquibase.changelog                      : Creating database history table with name: public.databasechangelog
+2026-01-14T22:26:34.000+05:00  INFO 7512 --- [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-14T22:26:34.038+05:00  INFO 7512 --- [main] liquibase.snapshot                       : Creating snapshot
+2026-01-14T22:26:34.241+05:00  INFO 7512 --- [main] liquibase.lockservice                    : Successfully acquired change log lock
+2026-01-14T22:26:34.243+05:00  INFO 7512 --- [main] liquibase.command                        : Using deploymentId: 8411592709
+2026-01-14T22:26:34.246+05:00  INFO 7512 --- [main] liquibase.changelog                      : Reading from public.databasechangelog
+2026-01-14T22:26:34.288+05:00  INFO 7512 --- [main] liquibase.ui                             : Running Changeset: db/migration/schema/create-tables.yaml::1::dana
+2026-01-14T22:26:34.311+05:00  INFO 7512 --- [main] liquibase.changelog                      : Table users created
+2026-01-14T22:26:34.314+05:00  INFO 7512 --- [main] liquibase.changelog                      : ChangeSet db/migration/schema/create-tables.yaml::1::dana ran successfully in 23ms
+2026-01-14T22:26:34.322+05:00  INFO 7512 --- [main] liquibase.ui                             : Running Changeset: db/migration/schema/create-tables.yaml::2::dana
+2026-01-14T22:26:34.341+05:00  INFO 7512 --- [main] liquibase.changelog                      : Custom SQL executed
+2026-01-14T22:26:34.342+05:00  INFO 7512 --- [main] liquibase.changelog                      : ChangeSet db/migration/schema/create-tables.yaml::2::dana ran successfully in 19ms
+2026-01-14T22:26:34.350+05:00  INFO 7512 --- [main] liquibase.ui                             : Running Changeset: db/migration/schema/create-tables.yaml::3::dana
+2026-01-14T22:26:34.366+05:00  INFO 7512 --- [main] liquibase.changelog                      : Table cards created
+2026-01-14T22:26:34.380+05:00  INFO 7512 --- [main] liquibase.changelog                      : Foreign key constraint added to cards (user_id)
+2026-01-14T22:26:34.381+05:00  INFO 7512 --- [main] liquibase.changelog                      : ChangeSet db/migration/schema/create-tables.yaml::3::dana ran successfully in 31ms
+2026-01-14T22:26:34.389+05:00  INFO 7512 --- [main] liquibase.ui                             : Running Changeset: db/migration/schema/create-tables.yaml::4::dana
+2026-01-14T22:26:34.399+05:00  INFO 7512 --- [main] liquibase.changelog                      : Table transactions created
+2026-01-14T22:26:34.404+05:00  INFO 7512 --- [main] liquibase.changelog                      : Foreign key constraint added to transactions (from_card_id)
+2026-01-14T22:26:34.408+05:00  INFO 7512 --- [main] liquibase.changelog                      : Foreign key constraint added to transactions (to_card_id)
+2026-01-14T22:26:34.409+05:00  INFO 7512 --- [main] liquibase.changelog                      : ChangeSet db/migration/schema/create-tables.yaml::4::dana ran successfully in 19ms
+2026-01-14T22:26:34.422+05:00  INFO 7512 --- [main] liquibase.util                           : UPDATE SUMMARY
+2026-01-14T22:26:34.422+05:00  INFO 7512 --- [main] liquibase.util                           : Run:                          4
+2026-01-14T22:26:34.423+05:00  INFO 7512 --- [main] liquibase.util                           : Previously run:               0
+2026-01-14T22:26:34.423+05:00  INFO 7512 --- [main] liquibase.util                           : Filtered out:                 0
+2026-01-14T22:26:34.423+05:00  INFO 7512 --- [main] liquibase.util                           : -------------------------------
+2026-01-14T22:26:34.423+05:00  INFO 7512 --- [main] liquibase.util                           : Total change sets:            4
+2026-01-14T22:26:34.426+05:00  INFO 7512 --- [main] liquibase.util                           : Update summary generated
+2026-01-14T22:26:34.430+05:00  INFO 7512 --- [main] liquibase.command                        : Update command completed successfully.
+2026-01-14T22:26:34.430+05:00  INFO 7512 --- [main] liquibase.ui                             : Liquibase: Update has been successful. Rows affected: 4
+2026-01-14T22:26:34.435+05:00  INFO 7512 --- [main] liquibase.lockservice                    : Successfully released change log lock
+2026-01-14T22:26:34.438+05:00  INFO 7512 --- [main] liquibase.command                        : Command execution complete
+2026-01-14T22:26:36.764+05:00  INFO 7512 --- [main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-14T22:26:38.589+05:00  INFO 7512 --- [main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-14T22:26:38.810+05:00  WARN 7512 --- [main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-14T22:26:39.567+05:00  WARN 7512 --- [main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ba4d57e8-702d-46b2-8699-89a52218d965
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-01-14T22:26:39.578+05:00  INFO 7512 --- [main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-01-14T22:26:39.854+05:00  INFO 7512 --- [main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-01-14T22:26:39.869+05:00  INFO 7512 --- [main] c.example.bankcards.BankRestApplication  : Started BankRestApplication in 10.494 seconds (process running for 11.678)
+2026-01-14T22:27:32.573+05:00  INFO 7512 --- [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-01-14T22:27:32.591+05:00  INFO 7512 --- [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-01-14T22:27:32.598+05:00  INFO 7512 --- [SpringApplicationShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-01-14T22:27:32.601+05:00  INFO 7512 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-01-14T22:27:32.607+05:00  INFO 7512 --- [SpringApplicationShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

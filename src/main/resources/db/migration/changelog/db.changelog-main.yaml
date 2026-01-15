@@ -1,0 +1,4 @@
+databaseChangeLog:
+  - include:
+      file: db/migration/schema/create-tables.yaml
+
