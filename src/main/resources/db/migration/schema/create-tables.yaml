@@ -162,3 +162,21 @@ databaseChangeLog:
             referencedTableName: cards
             referencedColumnNames: id
             constraintName: fk_transactions_to_card
+
+
+  - changeSet:
+      id: 5
+      author: dana
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE transactions
+              DROP CONSTRAINT IF EXISTS transactions_status_check;
+
+        - sql:
+            sql: |
+              ALTER TABLE transactions
+              ADD CONSTRAINT transactions_status_check
+              CHECK (status IN ('PENDING','COMPLETED','FAILED'));
+  
+
