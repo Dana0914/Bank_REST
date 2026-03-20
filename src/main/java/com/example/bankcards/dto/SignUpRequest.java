@@ -9,7 +9,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserRequest {
+public class SignUpRequest {
     @NotBlank
     private String username;
     @NotBlank

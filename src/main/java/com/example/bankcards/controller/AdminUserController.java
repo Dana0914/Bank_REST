@@ -1,7 +1,7 @@
 package com.example.bankcards.controller;
 
 
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.service.UserService;
 import com.example.bankcards.util.PageableUtils;
 import org.springframework.data.domain.Page;
@@ -28,16 +28,6 @@ public class AdminUserController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @GetMapping
-    public ResponseEntity<Page<UserResponse>> getUsers(
-            @RequestParam int page,
-            @RequestParam int size,
-            @RequestParam(defaultValue = "id,asc") String[] sort) {
-        Page<UserResponse> allUsers = userService.getAllUsers(PageRequest.of(page, size,
-                Sort.by(PageableUtils.parseSort(sort))));
-        return new ResponseEntity<>(allUsers, HttpStatus.OK);
-
-    }
 
 }
 

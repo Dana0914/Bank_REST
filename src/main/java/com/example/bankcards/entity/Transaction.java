@@ -43,14 +43,4 @@ public class Transaction {
         createdAt = LocalDateTime.now();
     }
 
-    public Transaction() {}
-
-    public Transaction(Card fromCard, Card toCard, BigDecimal amount, TransactionStatus status) {
-        this.fromCard = fromCard;
-        this.toCard = toCard;
-        this.amount = amount;
-        this.status = status;
-    }
-
-
 }

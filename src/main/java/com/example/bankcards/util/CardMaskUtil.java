@@ -1,20 +1,15 @@
 package com.example.bankcards.util;
 
 
-import com.example.bankcards.exception.BadRequestException;
-
-
 
 public class CardMaskUtil {
-    private CardMaskUtil() {
-
-    }
-
     public static String mask(String cardNumber) {
-        if (cardNumber == null || cardNumber.length() < 4) {
-            throw new BadRequestException("Invalid card number");
+        String cleanNumber = cardNumber.replaceAll("[\\s-]", "");
+        if (!cleanNumber.matches("\\d{8,19}")) {
+            throw new IllegalArgumentException("Invalid card number format");
         }
-        return "**** **** **** " + cardNumber.substring(cardNumber.length() - 4);
+        String maskedPart = "*".repeat(cleanNumber.length() - 4);
+        return maskedPart + cleanNumber.substring(cleanNumber.length() - 4);
     }
 
 }

@@ -5,10 +5,13 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5433/bank_db
+    url: jdbc:postgresql://localhost:5432/bank_db
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
+    profiles:
+      active:
+        dev
 
   liquibase:
     enabled: true
@@ -34,14 +37,17 @@ springdoc:
 
 logging:
   level:
+    security: DEBUG
+    web: DEBUG
     root: INFO
     com.example.bankcards: DEBUG
     org.hibernate: ERROR
   file:
-    name: logs/bankcards.log
+    name: src/main/resources/logs/bankcards.log
 
 jwt:
   secret: g2clpsvGgJve4ImDrAE5cWwdT18fj7OWAskZAgESwrdrPMbl06jN+EuGECqZoayk2zQewQk/DD5T++1qJdEwOA==
   expirationMs: 900000 # 15 minutes
+  refreshExpirationMs: 86400000 # 24 hours
 
 

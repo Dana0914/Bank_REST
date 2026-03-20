@@ -3,8 +3,8 @@ package com.example.bankcards.service;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-import com.example.bankcards.dto.UserRequest;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpRequest;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.BadRequestException;
 import com.example.bankcards.mapper.UserMapper;
@@ -44,7 +44,7 @@ class AuthServiceTest {
 
     @Test
     void register_success() {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
         request.setPassword("password123");
 
@@ -62,12 +62,12 @@ class AuthServiceTest {
         savedUser.setUsername("johndoe");
         when(userRepository.save(userEntity)).thenReturn(savedUser);
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
         when(userMapper.toUserResponse(savedUser)).thenReturn(response);
 
-        UserResponse result = authService.register(request);
+        SignUpResponse result = authService.register(request);
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
@@ -81,7 +81,7 @@ class AuthServiceTest {
 
     @Test
     void register_usernameExists_throwsBadRequestException() {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
 
         when(userRepository.existsByUsername("johndoe")).thenReturn(true);

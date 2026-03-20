@@ -8,7 +8,7 @@ import java.util.Optional;
 
 import com.example.bankcards.dto.TransactionRequest;
 import com.example.bankcards.dto.TransactionResponse;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.entity.*;
 import com.example.bankcards.exception.AccessDeniedException;
 import com.example.bankcards.exception.BadRequestException;
@@ -45,7 +45,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_success() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         currentUser.setRole(Role.USER);
         currentUser.setUsername("johndoe");
@@ -99,7 +99,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_fromCardNotFound_throwsNotFoundException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -116,7 +116,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_toCardNotFound_throwsNotFoundException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -143,7 +143,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_accessDenied_throwsAccessDeniedException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -176,7 +176,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_insufficientBalance_throwsBadRequestException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -209,7 +209,7 @@ class TransactionServiceTest {
 
     @Test
     void transferBetweenCards_invalidAmount_throwsBadRequestException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 

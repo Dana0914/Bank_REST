@@ -4,8 +4,8 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.example.bankcards.dto.UserRequest;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpRequest;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.service.AuthService;
 import com.example.bankcards.service.UserService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -42,15 +42,15 @@ class UserControllerTest {
 
     @Test
     void createUser_success() throws Exception {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
         request.setPassword("password123");
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
 
-        when(userService.createUser(any(UserRequest.class))).thenReturn(response);
+        when(userService.createUser(any(SignUpRequest.class))).thenReturn(response);
 
         mockMvc.perform(post("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -59,20 +59,20 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.username").value("johndoe"));
 
-        verify(userService).createUser(any(UserRequest.class));
+        verify(userService).createUser(any(SignUpRequest.class));
     }
 
     @Test
     void updateUser_success() throws Exception {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johnny");
         request.setPassword("newpassword");
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johnny");
 
-        when(userService.updateUser(any(UserRequest.class))).thenReturn(response);
+        when(userService.updateUser(any(SignUpRequest.class))).thenReturn(response);
 
         mockMvc.perform(put("/api/users")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -81,12 +81,12 @@ class UserControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.username").value("johnny"));
 
-        verify(userService).updateUser(any(UserRequest.class));
+        verify(userService).updateUser(any(SignUpRequest.class));
     }
 
     @Test
     void getCurrentUser_success() throws Exception {
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
 
@@ -103,7 +103,7 @@ class UserControllerTest {
 
     @Test
     void getUser_success() throws Exception {
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
 

@@ -8,7 +8,7 @@ import java.time.LocalDate;
 import java.util.Optional;
 
 import com.example.bankcards.dto.CardResponse;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.entity.Card;
 import com.example.bankcards.entity.CardStatus;
 import com.example.bankcards.entity.Role;
@@ -48,7 +48,7 @@ class CardServiceTest {
 
     @Test
     void createCard_success() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         currentUser.setRole(Role.USER);
         currentUser.setUsername("johndoe");
@@ -83,7 +83,7 @@ class CardServiceTest {
     void createCard_userNotFound_throwsNotFoundException() {
         User user = new User();
         user.setId(1L);
-        when(authService.getCurrentUser()).thenReturn(new UserResponse());
+        when(authService.getCurrentUser()).thenReturn(new SignUpResponse());
         when(userRepository.findById(1L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> cardService.createCard());
@@ -149,7 +149,7 @@ class CardServiceTest {
 
     @Test
     void requestCardBlock_notOwner_throwsAccessDenied() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         currentUser.setRole(Role.USER);
         currentUser.setUsername("johndoe");
@@ -168,7 +168,7 @@ class CardServiceTest {
 
     @Test
     void getBalance_success() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         currentUser.setRole(Role.USER);
         currentUser.setUsername("johndoe");
@@ -189,7 +189,7 @@ class CardServiceTest {
 
     @Test
     void getBalance_accessDenied() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         currentUser.setRole(Role.USER);
         currentUser.setUsername("johndoe");

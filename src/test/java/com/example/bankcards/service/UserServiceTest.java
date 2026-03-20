@@ -6,8 +6,8 @@ import static org.mockito.Mockito.*;
 import java.util.List;
 import java.util.Optional;
 
-import com.example.bankcards.dto.UserRequest;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpRequest;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.BadRequestException;
 import com.example.bankcards.exception.NotFoundException;
@@ -44,7 +44,7 @@ class UserServiceTest {
 
     @Test
     void createUser_success() {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
         request.setPassword("password");
 
@@ -56,7 +56,7 @@ class UserServiceTest {
         savedUser.setId(1L);
         savedUser.setUsername("johndoe");
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
 
@@ -66,7 +66,7 @@ class UserServiceTest {
         when(userRepository.save(userEntity)).thenReturn(savedUser);
         when(userMapper.toUserResponse(savedUser)).thenReturn(response);
 
-        UserResponse result = userService.createUser(request);
+        SignUpResponse result = userService.createUser(request);
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
@@ -76,7 +76,7 @@ class UserServiceTest {
 
     @Test
     void createUser_usernameExists_throwsBadRequestException() {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
 
         when(userRepository.existsByUsername("johndoe")).thenReturn(true);
@@ -86,7 +86,7 @@ class UserServiceTest {
 
     @Test
     void deleteUserById_success() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -98,7 +98,7 @@ class UserServiceTest {
 
     @Test
     void deleteUserById_userNotFound_throwsNotFoundException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
@@ -111,14 +111,14 @@ class UserServiceTest {
     void getAllUsers_success() {
         User user = new User();
         user.setId(1L);
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
 
         Page<User> page = new PageImpl<>(List.of(user));
         when(userRepository.findAll(PageRequest.of(0, 10))).thenReturn(page);
         when(userMapper.toUserResponse(user)).thenReturn(response);
 
-        Page<UserResponse> result = userService.getAllUsers(PageRequest.of(0, 10));
+        Page<SignUpResponse> result = userService.getAllUsers(PageRequest.of(0, 10));
 
         assertEquals(1, result.getTotalElements());
         assertEquals(1L, result.getContent().get(0).getId());
@@ -126,7 +126,7 @@ class UserServiceTest {
 
     @Test
     void updateUser_success() {
-        UserResponse currentUserResponse = new UserResponse();
+        SignUpResponse currentUserResponse = new SignUpResponse();
         currentUserResponse.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUserResponse);
 
@@ -141,18 +141,18 @@ class UserServiceTest {
         savedUser.setId(1L);
         savedUser.setUsername("newUsername");
 
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("newUsername");
         request.setPassword("newPass");
 
         when(userRepository.save(user)).thenReturn(savedUser);
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("newUsername");
         when(userMapper.toUserResponse(savedUser)).thenReturn(response);
 
-        UserResponse result = userService.updateUser(request);
+        SignUpResponse result = userService.updateUser(request);
 
         assertNotNull(result);
         assertEquals("newUsername", result.getUsername());
@@ -161,20 +161,20 @@ class UserServiceTest {
 
     @Test
     void findUserById_success() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 
         User user = new User();
         user.setId(1L);
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
 
         when(userRepository.findById(1L)).thenReturn(Optional.of(user));
         when(userMapper.toUserResponse(user)).thenReturn(response);
 
-        UserResponse result = userService.findUserById();
+        SignUpResponse result = userService.findUserById();
 
         assertNotNull(result);
         assertEquals(1L, result.getId());
@@ -182,7 +182,7 @@ class UserServiceTest {
 
     @Test
     void findUserById_notFound_throwsNotFoundException() {
-        UserResponse currentUser = new UserResponse();
+        SignUpResponse currentUser = new SignUpResponse();
         currentUser.setId(1L);
         when(authService.getCurrentUser()).thenReturn(currentUser);
 

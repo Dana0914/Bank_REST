@@ -4,10 +4,10 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import com.example.bankcards.dto.LoginRequest;
-import com.example.bankcards.dto.LoginResponse;
-import com.example.bankcards.dto.UserRequest;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignInRequest;
+import com.example.bankcards.dto.SignInResponse;
+import com.example.bankcards.dto.SignUpRequest;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.service.AuthService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
@@ -40,15 +40,15 @@ class AuthControllerTest {
 
     @Test
     void register_success() throws Exception {
-        UserRequest request = new UserRequest();
+        SignUpRequest request = new SignUpRequest();
         request.setUsername("johndoe");
         request.setPassword("password123");
 
-        UserResponse response = new UserResponse();
+        SignUpResponse response = new SignUpResponse();
         response.setId(1L);
         response.setUsername("johndoe");
 
-        when(authService.register(any(UserRequest.class))).thenReturn(response);
+        when(authService.register(any(SignUpRequest.class))).thenReturn(response);
 
         mockMvc.perform(post("/api/auth/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -57,22 +57,22 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.id").value(1))
                 .andExpect(jsonPath("$.username").value("johndoe"));
 
-        verify(authService).register(any(UserRequest.class));
+        verify(authService).register(any(SignUpRequest.class));
     }
 
     @Test
     void login_success() throws Exception {
-        LoginRequest request = new LoginRequest();
+        SignInRequest request = new SignInRequest();
         request.setUsername("johndoe");
         request.setPassword("password123");
 
-        LoginResponse response = new LoginResponse();
+        SignInResponse response = new SignInResponse();
         response.setUsername("johndoe");
         response.setRole("ROLE_USER");
         response.setAccessToken("jwt-token");
         response.setTokenType("Bearer");
 
-        when(authService.login(any(LoginRequest.class))).thenReturn(response);
+        when(authService.login(any(SignInRequest.class))).thenReturn(response);
 
         mockMvc.perform(post("/api/auth/login")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -83,7 +83,7 @@ class AuthControllerTest {
                 .andExpect(jsonPath("$.access_token").value("jwt-token"))
                 .andExpect(jsonPath("$.token_type").value("Bearer"));
 
-        verify(authService).login(any(LoginRequest.class));
+        verify(authService).login(any(SignInRequest.class));
     }
 
 }

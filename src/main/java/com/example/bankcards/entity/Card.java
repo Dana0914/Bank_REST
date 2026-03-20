@@ -52,16 +52,6 @@ public class Card {
         updatedAt = LocalDateTime.now();
     }
 
-    public Card() {}
-
-    public Card(String encryptedCardNumber, User user, LocalDate expiryDate,
-                CardStatus status, BigDecimal balance) {
-        this.encryptedCardNumber = encryptedCardNumber;
-        this.user = user;
-        this.expiryDate = expiryDate;
-        this.status = status;
-        this.balance = balance;
-    }
 
 
 

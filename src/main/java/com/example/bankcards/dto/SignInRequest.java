@@ -8,7 +8,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class LoginRequest {
+public class SignInRequest {
     @NotNull
     private String username;
     @NotNull

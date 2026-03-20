@@ -180,3 +180,89 @@ databaseChangeLog:
               CHECK (status IN ('PENDING','COMPLETED','FAILED'));
   
 
+  # Refresh tokens table
+  - changeSet:
+      id: 6
+      author: dana
+      changes:
+        - createTable:
+            tableName: refresh_tokens
+            ifNotExists: true
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: user_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: token
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+
+              - column:
+                  name: expiry_date
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: refresh_tokens
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_refresh_tokens_user
+            onDelete: CASCADE
+
+  # Add CASCADE to users -> cards
+  - changeSet:
+      id: 7
+      author: dana
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: cards
+            constraintName: fk_cards_user
+        - addForeignKeyConstraint:
+            baseTableName: cards
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_cards_user
+            onDelete: CASCADE
+
+  # Add RESTRICT to cards -> transactions
+  - changeSet:
+      id: 8
+      author: dana
+      changes:
+        - dropForeignKeyConstraint:
+            baseTableName: transactions
+            constraintName: fk_transactions_from_card
+        - addForeignKeyConstraint:
+            baseTableName: transactions
+            baseColumnNames: from_card_id
+            referencedTableName: cards
+            referencedColumnNames: id
+            constraintName: fk_transactions_from_card
+            onDelete: RESTRICT
+
+        - dropForeignKeyConstraint:
+            baseTableName: transactions
+            constraintName: fk_transactions_to_card
+        - addForeignKeyConstraint:
+            baseTableName: transactions
+            baseColumnNames: to_card_id
+            referencedTableName: cards
+            referencedColumnNames: id
+            constraintName: fk_transactions_to_card
+            onDelete: RESTRICT

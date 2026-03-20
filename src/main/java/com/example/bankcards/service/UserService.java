@@ -2,8 +2,8 @@ package com.example.bankcards.service;
 
 
 
-import com.example.bankcards.dto.UserRequest;
-import com.example.bankcards.dto.UserResponse;
+import com.example.bankcards.dto.SignUpRequest;
+import com.example.bankcards.dto.SignUpResponse;
 import com.example.bankcards.entity.Role;
 import com.example.bankcards.entity.User;
 import com.example.bankcards.exception.BadRequestException;
@@ -39,7 +39,7 @@ public class UserService {
     }
 
     @Transactional
-    public UserResponse createUser(UserRequest userRequest) {
+    public SignUpResponse createUser(SignUpRequest userRequest) {
         if (userRepository.existsByUsername(userRequest.getUsername())) {
             logger.warn("Username already exists: {}", userRequest.getUsername());
             throw new BadRequestException("Username already exists");
@@ -67,14 +67,14 @@ public class UserService {
     }
 
 
-    public Page<UserResponse> getAllUsers(Pageable pageable) {
+    public Page<SignUpResponse> getAllUsers(Pageable pageable) {
         return userRepository.findAll(pageable).map(userMapper::toUserResponse);
     }
 
 
 
     @Transactional
-    public UserResponse updateUser(UserRequest userRequest) {
+    public SignUpResponse updateUser(SignUpRequest userRequest) {
         Long currentUserId = authService.getCurrentUser().getId();
         User user = userRepository.findById(currentUserId)
                 .orElseThrow(() -> {
@@ -100,7 +100,7 @@ public class UserService {
         return userMapper.toUserResponse(saved);
     }
 
-    public UserResponse findUserById() {
+    public SignUpResponse findUserById() {
         Long currentUserId = authService.getCurrentUser().getId();
         User user = userRepository.findById(currentUserId)
                 .orElseThrow(() -> new NotFoundException("User not found with id " + currentUserId));

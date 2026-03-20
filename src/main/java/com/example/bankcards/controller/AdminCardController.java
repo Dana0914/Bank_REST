@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("api/admin/cards")
 public class AdminCardController {
-    private CardService cardService;
+    private final CardService cardService;
 
     public AdminCardController(CardService cardService) {
         this.cardService = cardService;
